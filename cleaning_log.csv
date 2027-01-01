@@ -1,0 +1,25 @@
+recording_id,file,action,reason
+,wav/lv_0225.wav,dropped,Rule 1: WAV file has no matching row in the log sheet.
+LV-0006,wav/lv_0006.wav,reserved for prediction,Rule 4: technician condition is blank; retained for uninspected prediction.
+LV-0008,wav/lv_0008.wav,reserved for prediction,Rule 4: technician condition is blank; retained for uninspected prediction.
+LV-0009,wav/lv_0009.wav,dropped,Rule 5: disconnected sensor; standard deviation 0.000343 g is below 0.01 g.
+LV-0046,wav/lv_0046.wav,dropped,Rule 6: three or more consecutive samples at the 16-bit limit.
+LV-0052,wav/lv_0052.wav,reserved for prediction,Rule 4: technician condition is blank; retained for uninspected prediction.
+LV-0058,wav/lv_0058.wav,reserved for prediction,Rule 4: technician condition is blank; retained for uninspected prediction.
+LV-0076,wav/lv_0076.wav,dropped,Rule 6: three or more consecutive samples at the 16-bit limit.
+LV-0104,wav/lv_0104.wav,reserved for prediction,Rule 4: technician condition is blank; retained for uninspected prediction.
+LV-0121,wav/lv_0121.wav,dropped,Rule 6: three or more consecutive samples at the 16-bit limit.
+LV-0136,wav/lv_0136.wav,dropped,Rule 6: three or more consecutive samples at the 16-bit limit.
+LV-0141,wav/lv_0141.wav,dropped,Rule 5: disconnected sensor; standard deviation 0.000346 g is below 0.01 g.
+LV-0166,wav/lv_0166.wav,dropped,Rule 5: disconnected sensor; standard deviation 0.000346 g is below 0.01 g.
+LV-0176,wav/lv_0176.wav,dropped,Rule 6: three or more consecutive samples at the 16-bit limit.
+LV-0180,wav/lv_0180.wav,reserved for prediction,Rule 4: technician condition is blank; retained for uninspected prediction.
+LV-0184,wav/lv_0184.wav,dropped,Rule 5: disconnected sensor; standard deviation 0.000346 g is below 0.01 g.
+LV-0217,wav/lv_0217.wav,dropped,Rule 3: byte-identical duplicate of earlier LV-0156.
+LV-0218,wav/lv_0218.wav,dropped,Rule 3: byte-identical duplicate of earlier LV-0163.
+LV-0219,wav/lv_0219.wav,dropped,Rule 3: byte-identical duplicate of earlier LV-0003.
+LV-0220,wav/lv_0220.wav,dropped,Rule 3: byte-identical duplicate of earlier LV-0126.
+LV-0221,wav/lv_0221.wav,dropped,Rule 3: byte-identical duplicate of earlier LV-0017.
+LV-0222,wav/lv_0222.wav,dropped,Rule 3: byte-identical duplicate of earlier LV-0132.
+LV-0223,wav/lv_0223.wav,dropped,Rule 2: WAV file does not exist.
+LV-0224,wav/lv_0224.wav,dropped,Rule 2: WAV file does not exist.
