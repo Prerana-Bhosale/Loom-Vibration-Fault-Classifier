@@ -1,3 +1,5 @@
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prerana-Bhosale/Loom-Vibration-Fault-Classifier/blob/main/loom_fault_classifier_baseline.ipynb)
+
 # Loom Vibration Fault Classifier
 
 Torodo AI & Machine Learning Internship — Task 2.
