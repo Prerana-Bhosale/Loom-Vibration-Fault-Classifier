@@ -38,3 +38,8 @@ pip install -r requirements.txt
 ## Limitations
 
 A random split can overestimate generalization when recordings from the same loom appear in both training and test sets. For deployment, collect more recordings across more looms, validate by loom and time period, inspect false positives/negatives with maintenance experts, and monitor model performance after deployment.
+
+
+## Task 4 — Model Drift Diagnosis and Monitoring
+
+The Task 4 analysis is published in [`task4-model-drift/`](task4-model-drift/README.md). It includes the root-cause analysis, maintenance decision memo, week-13 monitor report, and a Colab launcher notebook. The complete project ZIP (including data and the full executed notebook) must be uploaded to the launcher when prompted; the ZIP is available in the ChatGPT conversation where this repository was prepared.
