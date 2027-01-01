@@ -1,51 +1,38 @@
 # Loom Vibration Fault Classifier
 
-Machine-learning workflow for classifying loom vibration recordings into four fault categories.
+Torodo AI & Machine Learning Internship — Task 2.
 
-## Results
+This repository contains a reproducible Google Colab notebook for the core task: normalize the technician labels, extract RMS amplitude, peak amplitude and peak/RMS from vibration WAV files, train a Random Forest using an 80:20 stratified split, and report accuracy plus a confusion matrix.
 
-| Evaluation | Result |
-|---|---:|
-| Labelled recordings retained | 201 |
-| Unlabelled recordings predicted | 6 |
-| Exclusions recorded | 18 |
-| Holdout accuracy (80:20) | 97.56% |
-| Shuffled 5-fold CV macro-F1 | 0.964 |
-| GroupKFold by loom (4 folds) macro-F1 | 0.818 |
-| Most-frequent baseline macro-F1 | 0.191 |
+## Start here
 
-**Interpretation:** the random holdout and shuffled folds indicate strong separation within this dataset. GroupKFold is a more conservative estimate for unseen looms. The data covers only 24 looms and appears synthetic/limited; these scores are not evidence of factory-level validation.
+1. Download the original task ZIP containing the metadata CSV and WAV files.
+2. Open [loom_fault_classifier_baseline.ipynb](loom_fault_classifier_baseline.ipynb) in Google Colab.
+3. Run all cells and upload the original ZIP when prompted.
+4. Review the accuracy, classification report and confusion matrix.
 
-## Repository contents
+## Supporting analysis
 
-- `features.csv` — extracted feature table.
-- `loom_recordings_sep2026.csv` — recording metadata and labels.
-- `cleaning_log.md` / `cleaning_log.csv` — exclusions and normalization notes.
-- `error_review.md` / `error_review.csv` — feature-based review of grouped out-of-fold errors.
-- `uninspected_predictions.csv` — predictions for unlabelled rows; these are not manually verified.
-- `field-notes.md` — supplied cleaning/analysis notes.
-- `requirements.txt` — Python dependencies.
+- [Cleaning log](cleaning_log.md) and [row-level cleaning CSV](cleaning_log.csv)
+- [Grouped-fold error review](error_review.md) and [error review CSV](error_review.csv)
+- [Predictions for unlabelled recordings](uninspected_predictions.csv)
+- [Field notes](field-notes.md)
+- [Python dependencies](requirements.txt)
 
-The executed notebook is available as a separate downloadable artifact from the project handoff. Upload the original task ZIP in Google Colab to rerun the audio-processing pipeline.
+## Extended analysis results
 
-## Reproducibility
+The extended analysis prepared with the project artifacts retained 201 labelled recordings, predicted 6 unlabelled recordings, and logged 18 exclusions. The 80:20 holdout accuracy was 97.56%; shuffled 5-fold CV macro-F1 was 0.964; GroupKFold by loom (4 folds) macro-F1 was 0.818; and the most-frequent baseline macro-F1 was 0.191.
 
-Python 3.10+ is recommended. Install dependencies:
+The extended metrics are dataset-specific and should not be confused with a factory-validated result. The dataset covers only 24 looms. GroupKFold is the more conservative estimate for unseen looms. The 15-row error review is feature-based/automated, not a claim that each waveform was manually listened to. Predictions for unlabelled recordings require technician verification.
+
+## Dependencies
+
+Python 3.10+ recommended. Install with:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The notebook performs label normalization, waveform feature extraction, an 80:20 stratified holdout, confusion-matrix evaluation, shuffled stratified cross-validation, and GroupKFold validation by loom.
-
 ## Limitations
 
-- Small dataset and limited number of distinct looms.
-- Random splits can overestimate generalization when recordings from the same loom appear in both train and test sets.
-- GroupKFold is the more relevant estimate for new looms, but four folds still provide limited statistical certainty.
-- The error review is based on extracted signal features, not manual listening to every misclassified WAV.
-- Unlabelled predictions require expert/maintenance verification before operational use.
-
-## Task
-
-Torodo AI & Machine Learning Internship — Task 2: Loom Fault Classifier from Vibration Data.
+A random split can overestimate generalization when recordings from the same loom appear in both training and test sets. For deployment, collect more recordings across more looms, validate by loom and time period, inspect false positives/negatives with maintenance experts, and monitor model performance after deployment.
